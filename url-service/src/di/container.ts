@@ -1,6 +1,7 @@
 import appConfig from '@url-service/config/app.config';
 import redisConfig from '@url-service/config/redis.config';
 import { createUrlController } from '@url-service/controllers/url.controller';
+import { createUrlListV2Controller } from '@url-service/controllers/url-list-v2.controller';
 import { createUrlV2Controller } from '@url-service/controllers/url-v2.controller';
 import { createAuthMiddleware } from '@url-service/middlewares/auth.middleware';
 import { createAnalyticsProducer } from '@url-service/producers/analytics.producer';
@@ -33,10 +34,15 @@ const urlController = createUrlController(
   redisService
 );
 const urlV2Controller = createUrlV2Controller(urlService);
+const urlListV2Controller = createUrlListV2Controller(urlService);
 
 // Routers
 const urlRouter = createUrlRouter(urlController, authMiddleware);
-const urlV2Router = createUrlV2Router(urlV2Controller, authMiddleware);
+const urlV2Router = createUrlV2Router(
+  urlV2Controller,
+  urlListV2Controller,
+  authMiddleware
+);
 
 export const container = {
   repositories: {
@@ -50,6 +56,7 @@ export const container = {
   controllers: {
     urlController,
     urlV2Controller,
+    urlListV2Controller,
   },
   routers: {
     urlRouter,
