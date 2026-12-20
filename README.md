@@ -307,6 +307,11 @@ All client traffic goes through the API Gateway (`:3000`).
 - `DELETE /api/urls/:id` — Delete a URL (authenticated)
 - `GET /:shortCode` — Redirect to the original URL (public, tracked)
 
+#### URL Service v2
+
+- `POST /api/v2/urls` — Create a short URL (authenticated, versioned response contract)
+- `GET /api/v2/urls/user` — List URLs for the authenticated user (versioned paginated response)
+
 ### Analytics Service
 
 - `GET /api/analytics/:urlId` — Analytics for a specific URL (authenticated)
