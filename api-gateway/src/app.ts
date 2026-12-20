@@ -33,6 +33,14 @@ app.use(
   })
 );
 app.use(
+  '/api/v2/urls',
+  createProxyMiddleware({
+    target: appConfig.urlServiceUrl,
+    changeOrigin: true,
+    pathRewrite: { '^/api/v2/urls': '/v2/urls' },
+  })
+);
+app.use(
   '/api/urls',
   createProxyMiddleware({
     target: appConfig.urlServiceUrl,
