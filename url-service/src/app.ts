@@ -25,6 +25,7 @@ app.use(express.json());
 app.use('/health-check', (_req, res) => {
   res.status(StatusCodes.OK).json({ message: 'Url service is running' });
 });
+app.use('/v2/urls', container.routers.urlV2Router);
 app.use('/', container.routers.urlRouter);
 
 // Redirect route for short URLs
